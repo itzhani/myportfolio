@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honeylyn Icalabis | Personal Portfolio</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <style id="app-style">
+    :root {
+      --primary-pink: #ff69b4;
+      --light-pink: #ffc0cb;
+      --medium-pink: #ffb6c1;
+      --dark-pink: #ff1493;
+      --white: #ffffff;
+      --light-gray: #f8f9fa;
+      --dark-gray: #343a40;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: var(--dark-gray);
+      overflow-x: hidden;
+      background-color: var(--white);
+    }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+    }
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    /* Header Styles */
+    header {
+      background-color: var(--white);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-pink);
+      text-decoration: none;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .logo img {
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 10px rgba(255, 105, 180, 0.5);
+    }
+    .logo::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary-pink);
+      transition: width 0.3s ease;
+    }
+    .logo:hover::after {
+      width: 100%;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+    nav ul li {
+      margin-left: 30px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: var(--dark-gray);
+      font-weight: 500;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary-pink);
+      transition: width 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: var(--primary-pink);
+    }
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+    .menu-toggle {
+      display: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: var(--primary-pink);
+    }
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 192, 203, 0.2),
+        rgba(255, 182, 193, 0.3)
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 80px;
+    }
+    .hero-content {
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      color: var(--dark-gray);
+    }
+    .hero h2 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 30px;
+      color: var(--primary-pink);
+    }
+    .hero-btn {
+      display: inline-block;
+      background-color: var(--primary-pink);
+      color: var(--white);
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 2px solid var(--primary-pink);
+    }
+    .hero-btn:hover {
+      background-color: transparent;
+      color: var(--primary-pink);
+    }
+    /* Section Styles */
+    section {
+      padding: 100px 0;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--primary-pink);
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 3px;
+      background-color: var(--primary-pink);
+    }
+    /* About Section */
+    .about {
+      background-color: var(--white);
+    }
+    .about-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .about-img {
+      flex: 1;
+      min-width: 300px;
+      max-width: 450px;
+      margin-right: 40px;
+    }
+    .about-img img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    .about-text {
+      flex: 1;
+      min-width: 300px;
+    }
+    .about-text p {
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+    /* Skills Section */
+    .skills {
+      background-color: var(--light-gray);
+    }
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+    .skill-card {
+      background-color: var(--white);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      width: 300px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .skill-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+    }
+    .skill-icon {
+      font-size: 3rem;
+      color: var(--primary-pink);
+      margin-bottom: 20px;
+    }
+    .skill-title {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--dark-gray);
+    }
+    .skill-desc {
+      color: #666;
+      line-height: 1.6;
+    }
+    /* Hobby Section (New) */
+    .hobbies {
+      background-color: var(--white);
+      padding-top: 50px;
+      padding-bottom: 50px;
+    }
+    .hobbies-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+    .hobby-card {
+      background-color: var(--light-gray);
+      border-radius: 15px;
+      width: 180px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(255, 105, 180, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .hobby-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 14px 38px rgba(255, 105, 180, 0.3);
+    }
+    .hobby-icon {
+      font-size: 3.5rem;
+      color: var(--primary-pink);
+      margin-bottom: 15px;
+    }
+    .hobby-title {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--dark-gray);
+    }
+    /* Contact Section */
+    .contact {
+      background-color: var(--white);
+    }
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .contact-info {
+      flex: 1;
+      min-width: 300px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background-color: rgba(255, 192, 203, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 20px;
+      color: var(--primary-pink);
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+    .contact-item:hover .contact-icon {
+      background-color: var(--primary-pink);
+      color: var(--white);
+    }
+    .contact-text h4 {
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+      color: var(--dark-gray);
+    }
+    .contact-text p,
+    .contact-text a {
+      color: #666;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .contact-text a:hover {
+      color: var(--primary-pink);
+    }
+    .contact-form {
+      flex: 1;
+      min-width: 300px;
+    }
+    .form-group {
+      margin-bottom: 25px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-pink);
+    }
+    .form-btn {
+      background-color: var(--primary-pink);
+      color: var(--white);
+      border: 2px solid var(--primary-pink);
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+    .form-btn:hover {
+      background-color: transparent;
+      color: var(--primary-pink);
+    }
+    .form-status {
+      display: none;
+      padding: 20px;
+      text-align: center;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+    .success {
+      background-color: rgba(0, 200, 81, 0.1);
+      color: #00c851;
+      border: 1px solid #00c851;
+    }
+    /* Footer */
+    footer {
+      background-color: var(--dark-gray);
+      color: var(--white);
+      padding: 30px 0;
+      text-align: center;
+    }
+    footer p {
+      margin: 0;
+    }
+    .heart {
+      color: var(--primary-pink);
+    }
+    /* Responsive Styles */
+    @media screen and (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      nav {
+        position: fixed;
+        top: 80px;
+        right: -100%;
+        width: 250px;
+        height: calc(100vh - 80px);
+        background-color: var(--white);
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        transition: right 0.3s ease;
+        z-index: 999;
+      }
+      nav.active {
+        right: 0;
+      }
+      nav ul {
+        flex-direction: column;
+        padding: 30px 0;
+      }
+      nav ul li {
+        margin: 0;
+        padding: 15px 30px;
+        border-bottom: 1px solid #eee;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .about-img {
+        margin-right: 0;
+        margin-bottom: 30px;
+        max-width: 100%;
+      }
+      .about-content {
+        flex-direction: column;
+      }
+      section {
+        padding: 60px 0;
+      }
+      .skills-container {
+        justify-content: center;
+      }
+      .hobbies-container {
+        justify-content: center;
+      }
+    }
+    @media screen and (max-width: 480px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero h2 {
+        font-size: 1.2rem;
+      }
+      .section-title h2 {
+        font-size: 2rem;
+      }
+      .skill-card {
+        width: 100%;
+      }
+      .hobby-card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <a href="javascript:void(0)" class="logo" aria-label="Honeylyn Icalabis home link">
+        Honeylyn Icalabis
+      </a>
+      <div class="menu-toggle" id="menu-toggle" role="button" aria-label="Toggle menu" tabindex="0">
+        <i class="fas fa-bars"></i>
+      </div>
+      <nav id="nav" role="navigation" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#hobbies">Hobbies</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <h1 data-aos="fade-up">Hi, I'm Honeylyn Icalabis</h1>
+      <h2 data-aos="fade-up" data-aos-delay="200">
+        Computer Science Student
+      </h2>
+      <a href="#about" class="hero-btn" data-aos="fade-up" data-aos-delay="400"
+        >Get to know me</a
+      >
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2>About Me</h2>
+      </div>
+      <div class="about-content">
+        <div class="about-img" data-aos="fade-right">
+          <img
+            src="image.jpg"
+            alt="Honeylyn Icalabis"
+          />
+        </div>
+        <div class="about-text" data-aos="fade-left">
+          <p>
+            I am Honeylyn Icalabis, a 19-year-old Computer Science student with a
+            passion for technology and problem-solving. I enjoy exploring new
+            programming languages, developing creative projects, and learning
+            about the latest trends in tech. When I'm not coding or studying, you
+            can find me on the volleyball court, where I love teamwork, strategy,
+            and staying active. I am enthusiastic, driven, and always eager to take
+            on challenges that help me grow both personally and professionally.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="skills" id="skills">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Skills</h2>
+      </div>
+      <div class="skills-container">
+        <div class="skill-card" data-aos="zoom-in">
+          <div class="skill-icon">
+            <i class="fas fa-utensils"></i>
+          </div>
+          <h3 class="skill-title">Cooking</h3>
+          <p class="skill-desc">
+            I love experimenting with different flavors and creating delicious
+            meals that bring joy to friends and family.
+          </p>
+        </div>
+        <div class="skill-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="skill-icon">
+            <i class="fas fa-volleyball-ball"></i>
+          </div>
+          <h3 class="skill-title">Playing Volleyball</h3>
+          <p class="skill-desc">
+            Volleyball is my favorite sport where I develop teamwork, strategy,
+            coordination, and maintain an active lifestyle.
+          </p>
+        </div>
+        <div class="skill-card" data-aos="zoom-in" data-aos-delay="400">
+          <div class="skill-icon">
+            <i class="fas fa-paint-brush"></i>
+          </div>
+          <h3 class="skill-title">UI Designing</h3>
+          <p class="skill-desc">
+            I create intuitive and aesthetically pleasing user interfaces with a
+            focus on user experience and responsiveness.
+          </p>
+        </div>
+        <div class="skill-card" data-aos="zoom-in" data-aos-delay="600">
+          <div class="skill-icon">
+            <i class="fas fa-pen-nib"></i>
+          </div>
+          <h3 class="skill-title">Technical Writing</h3>
+          <p class="skill-desc">
+            Skilled in writing clear, concise, and accurate technical
+            documentation and tutorials.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hobby Section (New) -->
+  <section class="hobbies" id="hobbies" aria-label="Hobbies">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Hobbies</h2>
+      </div>
+      <div class="hobbies-container">
+        <div class="hobby-card" data-aos="flip-left">
+          <div class="hobby-icon">
+            <i class="fas fa-volleyball-ball"></i>
+          </div>
+          <div class="hobby-title">Volleyball</div>
+        </div>
+        <div class="hobby-card" data-aos="flip-left" data-aos-delay="150">
+          <div class="hobby-icon">
+            <i class="fas fa-music"></i>
+          </div>
+          <div class="hobby-title">Dancing</div>
+        </div>
+        <div class="hobby-card" data-aos="flip-left" data-aos-delay="300">
+          <div class="hobby-icon">
+            <i class="fas fa-utensils"></i>
+          </div>
+          <div class="hobby-title">Cooking</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Contact Me</h2>
+      </div>
+      <div class="contact-container">
+        <div class="contact-info" data-aos="fade-right">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="contact-text">
+              <h4>Phone</h4>
+              <p>09268219217</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-text">
+              <h4>Email</h4>
+              <a href="mailto:honeylynicalabis98@gmail.com"
+                >honeylynicalabis98@gmail.com</a
+              >
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fab fa-facebook-f"></i>
+            </div>
+            <div class="contact-text">
+              <h4>Facebook</h4>
+              <a href="https://www.facebook.com/hmi.hanii">Honeylyn Icalabis</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fab fa-instagram"></i>
+            </div>
+            <div class="contact-text">
+              <h4>Instagram</h4>
+              <a href="https://www.instagram.com/itxz.hani">@itxz.hani</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form" data-aos="fade-left">
+          <form id="contact-form">
+            <div class="form-group">
+              <input
+                type="text"
+                class="form-control"
+                id="name"
+                placeholder="Your Name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                placeholder="Your Email"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <textarea
+                class="form-control"
+                id="message"
+                rows="5"
+                placeholder="Your Message"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="form-btn" id="submit-btn">
+              <span>Send Message</span>
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+          <div id="form-status" class="form-status"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Honeylyn Icalabis. Made with <span class="heart">❤</span></p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script id="app-script">
+    // Initialize AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+      easing: 'ease-in-out',
+    });
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('nav');
+    menuToggle.addEventListener('click', () => {
+      nav.classList.toggle('active');
+      // Change icon
+      const icon = menuToggle.querySelector('i');
+      if (nav.classList.contains('active')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      } else {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    });
+
+    // Keyboard accessibility for menu toggle
+    menuToggle.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        menuToggle.click();
+      }
+    });
+
+    // Close menu when clicking on nav links
+    const navLinks = document.querySelectorAll('nav ul li a');
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('active');
+        const icon = menuToggle.querySelector('i');
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      });
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth',
+          });
+        }
+      });
+    });
+
+    // Contact Form
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    const submitBtn = document.getElementById('submit-btn');
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      // Display loading state
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      submitBtn.disabled = true;
+      // Simulate API call delay
+      setTimeout(() => {
+        // Show success message
+        formStatus.className = 'form-status success';
+        formStatus.innerHTML =
+          '<i class="fas fa-check-circle"></i> Message sent successfully! I will get back to you soon.';
+        formStatus.style.display = 'block';
+        // Reset form
+        contactForm.reset();
+        submitBtn.innerHTML =
+          '<span>Send Message</span> <i class="fas fa-paper-plane"></i>';
+        submitBtn.disabled = false;
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          formStatus.style.display = 'none';
+        }, 5000);
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
